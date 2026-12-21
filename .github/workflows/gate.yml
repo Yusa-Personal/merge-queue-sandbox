@@ -1,13 +1,13 @@
 name: gate
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
   merge_group:
     types: [checks_requested]
 permissions: {}
 jobs:
   pull-request-gate:
-    if: github.event_name == 'pull_request_target'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       statuses: write
