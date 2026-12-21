@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "kit": "272b796a31e4c1e50fe4f55cee8f35c36c1c0a20",
+  "checks": ["check"],
+  "codex_clean": "no_blocking",
+  "hold_paths": [],
+  "lanes": {
+    "runner": {
+      "kind": "queue",
+      "base": "main",
+      "auto_merge": true,
+      "merge": "queue",
+      "tier": {
+        "default": "hold",
+        "auto": ["notes/**"]
+      },
+      "marker": "Auto-Merged-By: sandbox-runner"
+    }
+  }
+}
