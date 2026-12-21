@@ -45,6 +45,8 @@ jobs:
             group=$(for num in $(jq -r '.[] | capture("\\(#(?<n>[0-9]+)\\)$").n' <<<"$titles"); do
               gh api "repos/$GITHUB_REPOSITORY/pulls/$num" --jq '{number, head: .head.sha}'; done | jq -sc .)
             group=${group:-[]}
+            # Every commit in the group must map to a pull request, or the group is unknown.
+            [ "$(jq length <<<"$group")" = "$(jq length <<<"$titles")" ] || group=[]
             echo "::notice title=group from compare titles::$group"
           fi
           if [ "$(jq length <<<"$group")" = 0 ]; then post failure "no queue entry has group commit ${HEAD_SHA:0:7}"; exit 1; fi
