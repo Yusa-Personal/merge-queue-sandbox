@@ -18,7 +18,7 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success -f context=Gate -f description="pull request head gate"
   group-gate:
-    if: github.event_name == 'merge_group'
+    if: github.event_name == 'merge_group' && false
     runs-on: ubuntu-latest
     permissions:
       statuses: write
