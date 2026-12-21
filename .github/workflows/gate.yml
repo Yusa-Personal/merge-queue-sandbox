@@ -22,8 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       statuses: write
-      contents: read
-      pull-requests: read
     steps:
       - name: Require Gate on every pull request head in the group
         env:
