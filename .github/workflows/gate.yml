@@ -53,7 +53,8 @@ jobs:
           bad=""
           for row in $(jq -r '.[] | "\(.number):\(.head)"' <<<"$group"); do
             num=${row%%:*}; head=${row#*:}
-            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/status" --jq '[.statuses[] | select(.context == "Gate")][0].state // "missing"')
+            # The newest Gate status on the head must be a success posted by GitHub Actions.
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$head/statuses?per_page=100" --jq '[.[] | select(.context == "Gate")][0] | if . == null then "missing" elif .creator.login != "github-actions[bot]" then "\(.state)-by-\(.creator.login // "unknown")" else .state end')
             echo "::notice title=head status::#$num head $head Gate=$state"
             [ "$state" = success ] || bad="$bad #$num(${head:0:7} Gate=$state)"
           done

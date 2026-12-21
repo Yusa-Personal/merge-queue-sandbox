@@ -16,7 +16,7 @@ jobs:
       - name: Fail when FAIL_IN_QUEUE is in a merge group
         run: |
           echo "event=$GITHUB_EVENT_NAME sha=$GITHUB_SHA ref=$GITHUB_REF"
-          if [ "$GITHUB_EVENT_NAME" = merge_group ] && [ -f FAIL_IN_QUEUE ]; then
+          if [ "$GITHUB_EVENT_NAME" = merge_group ] && { [ -f FAIL_IN_QUEUE ] || [ -f notes/FAIL_IN_QUEUE.txt ]; }; then
             echo "FAIL_IN_QUEUE found in the merge group"
             exit 1
           fi
